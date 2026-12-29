@@ -1,0 +1,8 @@
+* text=auto
+
+# Cutter's custom colour theme parser keeps trailing '\r' on colour values,
+# so the theme file must always be checked out with LF line endings.
+plugins/blasphemy_stack/assets/blasphemy text eol=lf
+plugins/blasphemy_stack/assets/*.qss text eol=lf
+
+*.png binary

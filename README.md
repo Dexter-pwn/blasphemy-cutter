@@ -1,8 +1,10 @@
 # Blasphemy Cutter
 
-A customized Cutter build for Dexter.pwn with a **progressive static stack memory visualizer**.
+A customized Cutter build for Dexter.pwn: **progressive static stack memory visualizer** and a full **paper / ink / red editorial theme** matching the Blasphemy style.
 
-![Blasphemy Stack Memory preview](docs/screenshot.png)
+![Blasphemy Cutter themed window](docs/screenshot.png)
+
+![Blasphemy Stack Memory canvas](docs/screenshot-stack.png)
 
 ## Blasphemy Stack Memory plugin
 
@@ -22,6 +24,35 @@ The `blasphemy_stack` plugin adds a dock panel that turns the current function i
 - `Current function` : reload the function under the Cutter cursor.
 - Clicking an instruction in Cutter seeks the panel to the matching step.
 
+## Blasphemy theme
+
+Blasphemy Cutter is reskinned with the Blasphemy editorial palette:
+
+- paper `#f3f0e8` (panels, docks, disassembly, tables, stack canvas);
+- ink `#0a0a0a` / `#171512` (menu bar, toolbar, text, borders);
+- red `#e10600` (selection, active instruction/cell, accents) and dark red `#a80400`.
+
+What is themed:
+
+- **Rizin/Cutter syntax palette** — `plugins/blasphemy_stack/assets/blasphemy` (loaded as the `blasphemy` colour theme: darks on paper, red for labels/returns/traps, teal for calls/registers, amber for numbers).
+- **Qt stylesheet** — `plugins/blasphemy_stack/assets/blasphemy.qss` (derived from Cutter 2.4.1 `light.qss` plus editorial overrides: black menu bar and toolbar, red selected tabs, paper dock titles, paper tables, square corners).
+- **Window/dialog icon** — `assets/blasphemy-16/32/64/128/256.png`, the three-cell stack mark (paper cell, active red cell, dashed empty cell, red spine).
+
+At startup the plugin installs the colour theme into `~/.local/share/cons/blasphemy`, switches Cutter to it (`theme=blasphemy`, `ColorPalette=3` in `%APPDATA%\rizin\cutter.ini`) and applies `blasphemy.qss`. `install.ps1` and `bootstrap.ps1` pre-install the theme file too.
+
+![Themed disassembly view](docs/screenshot-disassembly.png)
+
+Regenerate the theme assets (QSS and Rizin/Cutter colour theme) and the icon:
+
+```powershell
+python tools\generate_theme.py path\to\light.qss
+python tools\generate_icon.py
+```
+
+`light.qss` is Cutter v2.4.1's `src/themes/lightstyle/light.qss` (extracted next to the bundle during development).
+
+To return to stock Cutter colours: disable/remove the plugin, delete `~/.local/share/cons/blasphemy`, and pick another colour theme in Preferences → Interface (or set `theme=` in `%APPDATA%\rizin\cutter.ini`).
+
 ## Base Cutter version
 
 - Base: **Cutter v2.4.1 Windows x86_64**, bundled in `BlasphemyCutter/`.
@@ -40,7 +71,7 @@ or directly:
 .\BlasphemyCutter\cutter.exe
 ```
 
-The window title is branded **Blasphemy Cutter**.
+The window title and icon are branded **Blasphemy Cutter**, with the paper/ink/red theme applied automatically.
 
 ## Install into an existing Cutter
 
@@ -48,7 +79,7 @@ The window title is branded **Blasphemy Cutter**.
 .\install.ps1
 ```
 
-Copies `plugins/blasphemy_stack` into `%APPDATA%\rizin\cutter\plugins\python\blasphemy_stack`.
+Copies `plugins/blasphemy_stack` into `%APPDATA%\rizin\cutter\plugins\python\blasphemy_stack` and the colour theme into `%USERPROFILE%\.local\share\cons\blasphemy`.
 
 ## Rebuild the bundle from scratch
 
@@ -56,7 +87,7 @@ Copies `plugins/blasphemy_stack` into `%APPDATA%\rizin\cutter\plugins\python\bla
 .\bootstrap.ps1
 ```
 
-Downloads Cutter v2.4.1 Windows x86_64 into `BlasphemyCutter/` and installs the plugin inside the bundle.
+Downloads Cutter v2.4.1 Windows x86_64 into `BlasphemyCutter/`, installs the plugin inside the bundle and copies the colour theme into `%USERPROFILE%\.local\share\cons\blasphemy`.
 
 ## Development / standalone preview
 
@@ -70,7 +101,7 @@ Runs the pure-Python simulator on sample x86-64 instructions and renders PNG pre
 
 - Branch-aware control-flow paths (currently linear block order).
 - Import decompiler variable names (Ghidra / rz-ghidra) into the cells.
-- Native C++/Qt fork of Cutter for direct arrows over the disassembly view, custom icon and full branding.
+- Native C++/Qt fork of Cutter for direct arrows over the disassembly view and deeper native styling.
 - Support for more stack patterns (register spills, dynamic `[rsp + reg*8]`, varargs).
 
 ## License

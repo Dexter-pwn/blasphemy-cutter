@@ -1,0 +1,81 @@
+# Blasphemy Cutter color theme (editorial red / paper / ink)
+# Rizin + Cutter custom theme
+
+ec comment rgb:6f685d
+ec usrcmt rgb:6f685d
+ec args rgb:005f73
+ec fname rgb:a80400
+ec floc rgb:0a6b6b
+ec fline rgb:4a6b00
+ec flag rgb:000000
+ec label rgb:0a0a0a
+ec help rgb:5b564d
+ec flow rgb:2f6f2f
+ec flow2 rgb:2f6f2f
+ec prompt rgb:0a0a0a
+ec offset rgb:7a746b
+ec input rgb:0a0a0a
+ec invalid rgb:e10600
+ec other rgb:5b564d
+ec b0x00 rgb:9a958c
+ec b0x7f rgb:6c675f
+ec b0xff rgb:e10600
+ec math rgb:8a5a00
+ec bin rgb:5b564d
+ec btext rgb:171512
+ec push rgb:a80400
+ec pop rgb:a80400
+ec crypto rgb:7b3f00
+ec jmp rgb:2f6f2f
+ec cjmp rgb:2f6f2f
+ec ujmp rgb:2f6f2f
+ec call rgb:005f8a
+ec ucall rgb:005f8a
+ec nop rgb:7a746b
+ec ret rgb:005f8a
+ec trap rgb:e10600
+ec swi rgb:8a5a00
+ec cmp rgb:8e1b1b
+ec reg rgb:005f73
+ec creg rgb:005f73
+ec num rgb:b45309
+ec mov rgb:8e1b1b
+ec func_var rgb:7a1f1f
+ec func_var_type rgb:6b4e16
+ec func_var_addr rgb:6c675f
+ec graph.true rgb:2f6f2f
+ec graph.false rgb:e10600
+ec graph.ujump rgb:005f8a
+
+#~wordHighlight rgb:40e10600
+#~lineHighlight rgb:55e10600
+#~gui.main rgb:ffe10600
+#~gui.imports rgb:ff005f8a
+#~highlightPC rgb:ffffd6d2
+#~gui.navbar.err rgb:ffe10600
+#~gui.navbar.seek rgb:ffe10600
+#~gui.navbar.pc rgb:ff005f73
+#~gui.navbar.sym rgb:ff5b564d
+#~gui.dataoffset rgb:ff5b564d
+#~gui.navbar.code rgb:ffa80400
+#~gui.navbar.empty rgb:ffb8b1a3
+#~angui.navbar.str rgb:ff005f8a
+#~gui.navbar.str rgb:ff005f8a
+#~gui.disass_selected rgb:fffffdf8
+#~gui.breakpoint_background rgb:ffffd6d2
+#~gui.overview.node rgb:fffffdf8
+#~gui.overview.fill rgb:33e10600
+#~gui.overview.border rgb:ffe10600
+#~gui.border rgb:ffb8b1a3
+#~gui.background rgb:fff3f0e8
+#~gui.alt_background rgb:ffeae6dc
+#~gui.tooltip.background rgb:ff0a0a0a
+#~gui.tooltip.foreground rgb:fff3f0e8
+#~gui.cflow rgb:ff0a0a0a
+#~gui.item_invalid rgb:ff9a958c
+#~gui.item_unsafe rgb:ffe10600
+#~gui.flirt rgb:ff8a5a00
+#~gui.navbar.data rgb:ff8a5a00
+#~gui.navbar.import rgb:ff8a5a00
+#~gui.navbar.unexplored rgb:ffb8b1a3
+#~gui.navbar.signature rgb:ff6c675f

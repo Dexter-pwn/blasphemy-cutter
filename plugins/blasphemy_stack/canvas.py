@@ -21,20 +21,22 @@ from PySide6.QtWidgets import QWidget
 
 from .simulator import StackRef, Step, Trace
 
-BG = QColor("#0a0a0a")
-PANEL = QColor("#121212")
-PANEL2 = QColor("#191817")
-CELL_FILLED = QColor("#1c1a18")
-BORDER = QColor("#423d37")
-FAINT = QColor("#7a746b")
-MUTED = QColor("#aba59a")
-TEXT = QColor("#f4f1e9")
+BG = QColor("#f3f0e8")
+PANEL = QColor("#f3f0e8")
+PANEL2 = QColor("#ebe6dc")
+CELL_FILLED = QColor("#fffdf8")
+BORDER = QColor("#c9c3b6")
+FAINT = QColor("#8a8478")
+MUTED = QColor("#5b564d")
+TEXT = QColor("#171512")
 RED = QColor("#e10600")
-RED_DIM = QColor("#5c0a08")
-RED_GLOW = QColor("#2a1110")
-AMBER = QColor("#e7b24a")
-AMBER_GLOW = QColor("#2a2212")
-GREEN = QColor("#7ed88f")
+RED_DIM = QColor("#a80400")
+RED_GLOW = QColor("#fbe1de")
+AMBER = QColor("#a15c00")
+AMBER_GLOW = QColor("#f7ecd4")
+GREEN = QColor("#2f6f2f")
+BLACK = QColor("#0a0a0a")
+WHITE = QColor("#ffffff")
 
 
 class StackCanvas(QWidget):
@@ -192,16 +194,16 @@ class StackCanvas(QWidget):
 
             if st.touches_stack:
                 p.setPen(Qt.NoPen)
-                p.setBrush(QColor("#ffffff") if i == idx else RED)
+                p.setBrush(WHITE if i == idx else RED)
                 p.drawRect(QRectF(x - 7, cy - 5, 3, 10))
 
             p.setFont(f_addr)
-            p.setPen(TEXT if i == idx else FAINT)
+            p.setPen(WHITE if i == idx else FAINT)
             addr_text = f"0x{st.address:x}" if st.address else ""
             p.drawText(QRectF(x + 4, cy - row_h / 2 + 2, 82, row_h - 4), Qt.AlignVCenter | Qt.AlignLeft, addr_text)
 
             p.setFont(f_code_bold if i == idx else f_code)
-            p.setPen(TEXT if i == idx else (MUTED if st.touches_stack else FAINT))
+            p.setPen(WHITE if i == idx else (TEXT if st.touches_stack else FAINT))
             code = st.text or ""
             fm = QFontMetrics(p.font())
             code = fm.elidedText(code, Qt.ElideRight, int(w - 90 - (pill_space if i == idx else 0)))
@@ -225,7 +227,7 @@ class StackCanvas(QWidget):
             p.setBrush(color)
             p.drawRoundedRect(pill, 3, 3)
             p.setFont(f_pill)
-            p.setPen(QColor("#ffffff") if color == RED else QColor("#111111"))
+            p.setPen(WHITE if color == RED else BLACK)
             p.drawText(pill, Qt.AlignCenter, label)
 
     def _offset_lines(self, offset: int, rbp: Optional[int]) -> Tuple[str, str]:
@@ -332,10 +334,10 @@ class StackCanvas(QWidget):
             color = RED if is_write else (AMBER if is_read else None)
 
             if filled:
-                p.setPen(QPen(color if hit else BORDER, 2.2 if hit else 1))
+                p.setPen(QPen(color if hit else BLACK, 2.2 if hit else 1))
                 p.setBrush(RED_GLOW if is_write else (AMBER_GLOW if is_read else CELL_FILLED))
             else:
-                p.setPen(QPen(color if hit else BORDER, 2.0 if hit else 1, Qt.DashLine if not hit else Qt.SolidLine))
+                p.setPen(QPen(color if hit else QColor("#b8b1a3"), 2.0 if hit else 1, Qt.DashLine if not hit else Qt.SolidLine))
                 p.setBrush(PANEL if not hit else (RED_GLOW if is_write else AMBER_GLOW))
             p.drawRoundedRect(rect, 2, 2)
 
@@ -343,7 +345,7 @@ class StackCanvas(QWidget):
             if filled and is_write and progress < 1.0:
                 fill_w = rect.width() * max(0.0, min(1.0, progress))
                 p.setPen(Qt.NoPen)
-                p.setBrush(QColor(225, 6, 0, 70))
+                p.setBrush(QColor(225, 6, 0, 55))
                 p.drawRect(QRectF(rect.left() + 1, rect.top() + 1, max(0.0, fill_w - 2), rect.height() - 2))
 
             # memory cell content
@@ -444,11 +446,11 @@ class StackCanvas(QWidget):
         tw = fm.horizontalAdvance(label) + 14
         th = 20
         rect = QRectF(pos.x() - tw / 2, pos.y() - th / 2, tw, th)
-        p.setPen(QPen(QColor("#ffffff"), 1.2))
-        p.setBrush(QColor(color.red(), color.green(), color.blue(), 235))
+        p.setPen(QPen(WHITE if color == RED else BLACK, 1.2))
+        p.setBrush(QColor(color.red(), color.green(), color.blue(), 245))
         p.drawRoundedRect(rect, 4, 4)
         p.setFont(font)
-        p.setPen(QColor("#ffffff") if color == RED else QColor("#111111"))
+        p.setPen(WHITE if color == RED else BLACK)
         p.drawText(rect, Qt.AlignCenter, label)
 
     @staticmethod

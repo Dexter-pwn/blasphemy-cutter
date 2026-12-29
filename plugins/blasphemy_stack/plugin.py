@@ -7,8 +7,9 @@ from pathlib import Path
 
 import cutter
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QAction
+from PySide6.QtGui import QAction, QIcon
 from PySide6.QtWidgets import (
+    QApplication,
     QHBoxLayout,
     QLabel,
     QPushButton,
@@ -30,6 +31,80 @@ def _debug(message: str):
             fh.write(message + "\n")
     except Exception:
         pass
+
+
+def _assets_dir() -> Path:
+    return Path(__file__).resolve().parent / "assets"
+
+
+def _install_custom_theme_file():
+    """Install the Blasphemy Rizin/Cutter color theme in the user theme dir."""
+    src = _assets_dir() / "blasphemy"
+    if not src.exists():
+        return False
+    content = src.read_text(encoding="utf-8")
+    payload = content.encode("utf-8")
+    candidates = [
+        Path.home() / ".local" / "share" / "cons",
+        Path.home() / ".local" / "share" / "rizin" / "themes",
+    ]
+    installed = False
+    for folder in candidates:
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+            dst = folder / "blasphemy"
+            if not dst.exists() or dst.read_bytes() != payload:
+                # LF line endings: Cutter's custom theme parser keeps '\r'
+                # attached to colour values and rejects them otherwise.
+                with dst.open("w", encoding="utf-8", newline="\n") as fh:
+                    fh.write(content)
+            installed = True
+        except Exception:
+            pass
+    return installed
+
+
+def _apply_brand_icon(main):
+    """Give the main window and dialogs the Blasphemy stack-cells mark."""
+    icon = QIcon()
+    assets = _assets_dir()
+    for size in (16, 32, 64, 128, 256):
+        path = assets / f"blasphemy-{size}.png"
+        if path.exists():
+            icon.addFile(str(path))
+    if icon.isNull():
+        return
+    try:
+        main.setWindowIcon(icon)
+    except Exception:
+        pass
+    app = QApplication.instance()
+    if app:
+        try:
+            app.setWindowIcon(icon)
+        except Exception:
+            pass
+
+
+def _apply_blasphemy_theme():
+    """Switch Cutter to the editorial Blasphemy theme (paper / ink / red)."""
+    try:
+        cfg = cutter.Configuration.instance()
+        try:
+            cfg.setInterfaceTheme(3)  # Light interface palette
+        except Exception as exc:
+            _debug(f"setInterfaceTheme error: {exc}")
+        try:
+            cfg.setColorTheme("blasphemy")
+        except Exception as exc:
+            _debug(f"setColorTheme error: {exc}")
+        qss_path = _assets_dir() / "blasphemy.qss"
+        app = QApplication.instance()
+        if app and qss_path.exists():
+            app.setStyleSheet(qss_path.read_text(encoding="utf-8"))
+            _debug("blasphemy.qss applied")
+    except Exception:
+        _debug("theme apply error:\n" + traceback.format_exc())
 
 
 def _current_addr() -> int:
@@ -89,13 +164,13 @@ class BlasphemyStackWidget(cutter.CutterDockWidget):
 
         bar = QWidget()
         bar.setStyleSheet(
-            "QWidget{background:#111;color:#f3f0e8;}"
-            "QPushButton{background:#141414;color:#f3f0e8;border:1px solid #3a3732;padding:5px 9px;font-family:'Cascadia Mono';font-size:9pt;}"
-            "QPushButton:hover{background:#2a1110;border-color:#e10600;}"
-            "QPushButton:checked{background:#e10600;border-color:#e10600;color:#fff;}"
-            "QPushButton:disabled{color:#5c5750;border-color:#282623;}"
-            "QLabel{font-family:'Cascadia Mono';font-size:9pt;}"
-            "QSlider::groove:horizontal{height:4px;background:#2a2824;}"
+            "QWidget{background:#f3f0e8;color:#171512;}"
+            "QPushButton{background:#fffdf8;color:#171512;border:1px solid #0a0a0a;padding:5px 9px;font-family:'Cascadia Mono';font-size:9pt;}"
+            "QPushButton:hover{background:#e10600;color:#ffffff;border-color:#e10600;}"
+            "QPushButton:checked{background:#e10600;border-color:#e10600;color:#ffffff;}"
+            "QPushButton:disabled{color:#9a958c;border-color:#c9c3b6;}"
+            "QLabel{font-family:'Cascadia Mono';font-size:9pt;color:#171512;}"
+            "QSlider::groove:horizontal{height:4px;background:#c9c3b6;}"
             "QSlider::handle:horizontal{background:#e10600;width:10px;margin:-4px 0;}"
         )
         hb = QHBoxLayout(bar)
@@ -284,6 +359,10 @@ class BlasphemyCutterPlugin(cutter.CutterPlugin):
 
     def setupPlugin(self):
         _debug("setupPlugin called")
+        try:
+            _install_custom_theme_file()
+        except Exception:
+            _debug("install theme error:\n" + traceback.format_exc())
 
     def setupInterface(self, main):
         _debug("setupInterface called")
@@ -293,6 +372,8 @@ class BlasphemyCutterPlugin(cutter.CutterPlugin):
             main.windowTitleChanged.connect(lambda _t: QTimer.singleShot(0, self._brand_title))
         except Exception:
             pass
+        _apply_blasphemy_theme()
+        _apply_brand_icon(main)
         try:
             self.action = QAction("Blasphemy — Stack Memory", main)
             self.action.setCheckable(True)
