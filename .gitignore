@@ -1,0 +1,12 @@
+# Local Cutter binary bundles (download with bootstrap.ps1)
+app/
+BlasphemyCutter/
+vendor/
+
+# Generated previews and Python caches
+preview/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+tests/__pycache__/
