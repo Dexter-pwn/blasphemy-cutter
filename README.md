@@ -109,11 +109,11 @@ Runs the pure-Python simulator on sample x86-64 instructions and renders PNG pre
 GPL-3.0-or-later, compatible with Cutter. See `LICENSE`.
 
 <!-- kuro-docs:start -->
-## Project snapshot â€” auto-synced
+## Project snapshot — auto-synced
 
 - **Stack** : Projet
-- **Docs** : [docs/README.md](docs/README.md) Â· [CHANGELOG.md](CHANGELOG.md)
-- **DerniÃ¨re release** : aucun tag pour l'instant
+- **Docs** : [docs/README.md](docs/README.md) · [CHANGELOG.md](CHANGELOG.md)
+- **Dernière release** : aucun tag pour l'instant
 - **Dernier changement** : Apply Blasphemy paper/ink/red theme and stack-cells icon (2026-12-29)
 
 <!-- kuro-docs:end -->
